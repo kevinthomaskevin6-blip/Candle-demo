@@ -1,0 +1,483 @@
+/* place.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;500;600;700&display=swap');
+
+:root{
+   --main-color:#f3bb23;
+   --orange:#f39c12;
+   --red:#e74c3c;
+   --black:#444;
+   --white:#fff;
+   --light-color:#777;
+   --light-bg:rgba(255, 255, 255, 0.9);
+   --box-shadow:0 .5rem 1rem rgba(0,0,0,.1);
+   --border:#000;
+}
+
+*{
+   font-family: 'Nunito', sans-serif;
+   margin:0; padding:0;
+   box-sizing: border-box;
+   outline: none; border:none;
+   text-decoration: none;
+   padding-top: 20px;
+   
+}
+
+*::selection{
+   background-color: var(--main-color);
+   color:var(--white);
+}
+
+::-webkit-scrollbar{
+   height: .5rem;
+   width: 1rem;
+}
+
+::-webkit-scrollbar-track{
+   background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb{
+   background-color: var(--main-color);
+}
+
+html{
+   font-size: 62.5%;
+   overflow-x: hidden;
+}
+
+body{
+   background: linear-gradient(120deg, #fceabb, #f8b500);
+   /* padding-bottom: 10rem; */
+}
+
+section{
+   padding:2rem;
+   max-width: 1200px;
+   margin:0 auto;
+   
+}
+
+.heading{
+   font-size: 4rem;
+   color:var(--black);
+   margin-bottom: 2rem;
+   text-align: center;
+   text-transform: uppercase;
+}
+
+.btn,
+.delete-btn,
+.option-btn{
+   display: block;
+   width: 100%;
+   margin-top: 1rem;
+   border-radius: .5rem;
+   padding:1rem 3rem;
+   font-size: 1.7rem;
+   text-transform: capitalize;
+   color:var(--white);
+   cursor: pointer;
+   text-align: center;
+}
+
+.btn:hover,
+.delete-btn:hover,
+.option-btn:hover{
+   background-color: var(--black);
+}
+
+.btn{
+   background-color: var(--main-color);
+}
+
+.option-btn{
+   background-color: var(--orange);
+}
+
+.delete-btn{
+   background-color: var(--red);
+}
+
+.flex-btn{
+   display: flex;
+   gap:1rem;
+}
+
+.message{
+   position: sticky;
+   top:0;
+   max-width: 1200px;
+   margin:0 auto;
+   background-color: var(--light-bg);
+   padding:2rem;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap:1.5rem;
+   z-index: 1100;
+}
+
+.message span{
+   font-size: 2rem;
+   color:var(--black);
+}
+
+.message i{
+   cursor: pointer;
+   color:var(--red);
+   font-size: 2.5rem;
+}
+
+.message i:hover{
+   color:var(--black);
+}
+
+.empty{
+   padding:1.5rem;
+   background-color: var(--white);
+   border: var(--border);
+   box-shadow: var(--box-shadow);
+   text-align: center;
+   color:var(--red);
+   border-radius: .5rem;
+   font-size: 2rem;
+   text-transform: capitalize;
+}
+
+@keyframes fadeIn{
+   0%{
+      transform: translateY(1rem);
+   }
+}
+
+
+.header{
+   position: sticky;
+   left:0; right:0;top:0;
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+   z-index: 1000;
+   margin-bottom: 5rem;
+}
+
+.header .flex{
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   position: relative;
+   padding-bottom: 3rem;
+}
+
+.header .flex .logo{
+   font-size: 2.5rem;
+   color:var(--black);
+}
+
+.header .flex .logo span{
+   color:var(--main-color);
+}
+
+.header .flex .navbar a{
+   margin:0 1rem;
+   font-size: 2rem;
+   color:var(--black);
+}
+
+.header .flex .navbar a:hover{
+   color:var(--main-color);
+   text-decoration: underline;
+}
+
+.header .flex .icons div{
+   margin-left: 1.7rem;
+   font-size: 2.5rem;
+   cursor: pointer;
+   color:var(--black);
+}
+
+.header .flex .icons div:hover{
+   color:var(--main-color);
+}
+
+.header .flex .profile{
+   position: absolute;
+   top:120%; right:2rem;
+   background-color: var(--white);
+   border-radius: .5rem;
+   box-shadow: var(--box-shadow);
+   border:var(--border);
+   padding:2rem;
+   width: 40rem;
+   padding-top: 1.2rem;
+   display: none;
+   animation:fadeIn .2s linear;
+}
+
+.header .flex .profile.active{
+   display: inline-block;
+}
+
+.header .flex .profile p{
+   text-align: center;
+   color:var(--black);
+   font-size: 2rem;
+   margin-bottom: 1rem;
+}
+
+#menu-btn{
+   display: none;
+}
+
+.orders {
+    width: 100%;
+    max-width: 1000px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 5px 4px 10px rgba(0, 0, 0, 0.2);
+    padding-top: 20px;
+}
+
+.heading {
+    text-align: center;
+    font-size: 28px;
+    color: #333;
+    margin-top: 30px;
+}
+
+.messages {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.message {
+    background-color: #ffeded;
+    color: #d8000c;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.box-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    justify-content: center;
+    margin-top: 5rem;
+}
+
+.box {
+    width: 100%;
+    max-width: 300px;
+    background-color: #fafafa;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border: 1px solid black;
+}
+
+.box p {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.box span {
+    color: #333;
+    font-weight: bold;
+}
+
+.select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    background-color: grey;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.flex-btn {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.option-btn, .delete-btn {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.option-btn {
+    background-color: #4caf50;
+    border: none;
+}
+
+.option-btn:hover {
+    background-color: #43a047;
+}
+
+.delete-btn {
+    background-color: #e53935;
+}
+
+.delete-btn:hover {
+    background-color: #d32f2f;
+}
+
+.empty {
+    color: #666;
+    text-align: center;
+    font-size: 18px;
+    margin-top: 30px;
+}
+.header {
+    width: 100%;
+    background: linear-gradient(120deg, #fceabb, #f8b500);
+    padding: 1rem 2rem;
+    
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    
+ }
+ 
+ /* Flex container inside the header */
+ .header .flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+ }
+ 
+ /* Logo styling */
+ .header .logo {
+    font-size: 1.8rem;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+ }
+ 
+ .header .logo span {
+    color: #cd7964; /* Highlight color for 'Panel' */
+ }
+ 
+ /* Navigation styling */
+ .header .navbar a {
+    color: #fff;
+    font-size: 1rem;
+    margin: 0 1rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+ }
+ 
+ .header .navbar a:hover {
+    color: #e5ae24;
+ }
+ 
+ /* Icons styling */
+ .header .icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+ }
+ 
+ .header .icons .fas {
+    transition: transform 0.3s ease;
+ }
+ 
+ .header .icons .fas:hover {
+    transform: scale(1.1);
+ }
+ 
+ /* Profile dropdown styling */
+ .header .profile {
+    position: absolute;
+    top: 100%;
+    right: 2rem;
+    width: 200px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    display: none; /* Hidden by default */
+    transition: opacity 0.3s ease;
+ }
+ 
+ .header .profile p {
+    font-size: 1rem;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+ }
+ 
+ /* Profile button styling */
+ .header .profile .btn,
+ .header .profile .option-btn,
+ .header .profile .delete-btn {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #fff;
+    transition: background 0.3s ease;
+ }
+ 
+ .header .profile .btn {
+    background: #4facfe;
+ }
+ 
+ .header .profile .option-btn {
+    background: #00f2fe;
+ }
+ 
+ .header .profile .delete-btn {
+    background: #ff7e5f;
+ }
+ 
+ .header .profile .btn:hover,
+ .header .profile .option-btn:hover,
+ .header .profile .delete-btn:hover {
+    opacity: 0.9;
+ }
+ 
+ /* Toggle profile dropdown */
+ .header .icons #user-btn:active + .profile,
+ .header .profile:hover {
+    display: block;
+ }
+ 
+ /* Responsive design */
+ @media (max-width: 768px) {
+    /* Hide navigation links on smaller screens */
+    .header .navbar {
+        display: none;
+    }
+ 
+    /* Show menu icon for mobile */
+    .header .icons #menu-btn {
+        display: inline-block;
+    }
+ }
+ 

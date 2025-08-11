@@ -1,0 +1,134 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header Styling */
+/* Header Styling */
+header {
+    background: #333;
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 5px 10px;
+    transition: color 0.3s ease;
+}
+
+header a:hover {
+    color: #f39c12;
+}
+
+
+/* Section Styling */
+.accounts {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.accounts .heading {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+.box-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.box {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.box p {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #555;
+}
+
+.box span {
+    font-weight: bold;
+    color: #333;
+}
+
+.flex-btn {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+a.option-btn, a.delete-btn {
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: 0.3s;
+    text-transform: capitalize;
+}
+
+a.option-btn {
+    background: #3498db;
+    color: #fff;
+}
+
+a.option-btn:hover {
+    background: #2980b9;
+}
+
+a.delete-btn {
+    background: #e74c3c;
+    color: #fff;
+}
+
+a.delete-btn:hover {
+    background: #c0392b;
+}
+
+/* Empty Message Styling */
+.empty {
+    text-align: center;
+    font-size: 18px;
+    color: #aaa;
+    margin-top: 20px;
+}

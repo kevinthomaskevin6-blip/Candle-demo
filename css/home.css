@@ -1,0 +1,1357 @@
+:root{
+    --main-color:#f8b500;
+    --orange:#f39c12;
+    --red:#e74c3c;
+    --black:#333;
+    --white:#fff;
+    --light-color:#666;
+    --light-bg:#eee;
+    --border:.2rem solid var(--black);
+    --box-shadow:0 .5rem 1rem rgba(0,0,0,.1);
+ }
+
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+ }
+ 
+ body {
+    background: linear-gradient(120deg, #fceabb, #f8b500);
+    color: #333;
+ }
+ 
+/* General font sizing */
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+ }
+ 
+ body {
+    background-color: var(--light-bg);
+ }
+ 
+ section {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+ }
+ 
+ /* Glassmorphism header effect */
+ .header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.1); /* semi-transparent glass effect */
+    backdrop-filter: blur(10px); /* glass-like blurring */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 1.5rem 2rem;
+    transition: background 0.3s ease;
+ }
+ 
+ .header:hover {
+    background: rgba(255, 255, 255, 0.2);
+ }
+ 
+ /* Flex container for header */
+ .header .flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+ }
+ 
+ /* Logo with a slight gradient effect */
+ .header .flex .logo {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--black);
+    background: linear-gradient(90deg, #ffba08, #ff6f61);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    text-shadow: 0 3px 5px rgba(255, 186, 8, 0.7);
+    transition: color 0.3s ease;
+ }
+ 
+ /* Navbar with animated hover effects */
+ .header .flex .navbar a {
+    margin: 0 1.5rem;
+    font-size: 2rem;
+    color: var(--black);
+    transition: color 0.3s ease, transform 0.3s ease;
+    position: relative;
+    text-decoration: none; }
+ 
+ .header .flex .navbar a::after {
+    content: '';
+    width: 0;
+    height: 2px;
+    background: var(--main-color);
+    position: absolute;
+    left: 0;
+    bottom: -0.5rem;
+    transition: width 0.3s ease;
+ }
+ 
+ .header .flex .navbar a:hover::after {
+    width: 100%;
+ }
+ 
+ .header .flex .navbar a:hover {
+    color: var(--main-color);
+    transform: translateY(-2px);
+ }
+ 
+ /* Icons with hover glow effect */
+ .header .flex .icons > * {
+    margin-left: 1.5rem;
+    font-size: 2.5rem;
+    cursor: pointer;
+    color: var(--black);
+    transition: color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+ }
+ 
+ .header .flex .icons > *:hover {
+    color: var(--main-color);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 186, 8, 0.5);
+ }
+ 
+ .header .flex .icons a span {
+    font-size: 2rem;
+ }
+ 
+ /* Profile dropdown with fade-in animation */
+ .header .flex .profile {
+    position: absolute;
+    top: 100%;
+    right: 2rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    width: 40rem;
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+ }
+ 
+ .header .flex .profile.active {
+    display: inline-block;
+ }
+ 
+ .profile {
+    background-color: #fff; /* White background for the profile */
+    border-radius: 10px; /* Rounded corners */
+    padding: 2rem; /* Padding for inner spacing */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    text-align: center; /* Centered text alignment */
+    max-width: 400px; /* Maximum width of the profile box */
+    margin: 2rem auto; /* Centering with margin */
+}
+
+.profile p {
+    font-size: 1.8rem; /* Font size for the user's name */
+    color: #333; /* Darker color for the text */
+    margin-bottom: 1.5rem; /* Spacing below the text */
+}
+
+.profile .btn,
+.profile .option-btn,
+.profile .delete-btn {
+    display: inline-block; /* Inline block for buttons */
+    background-color: #ffba08; /* Main button color */
+    color: #fff; /* White text color */
+    padding: 10px 20px; /* Padding for buttons */
+    border-radius: 30px; /* Rounded button shape */
+    text-decoration: none; /* No underline */
+    font-size: 1.5rem; /* Font size for buttons */
+    margin: 0.5rem; /* Margin around buttons */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition */
+}
+
+.profile .btn:hover,
+.profile .option-btn:hover,
+.profile .delete-btn:hover {
+    background-color: #e6a806; /* Darker shade on hover */
+    transform: translateY(-3px); /* Lift effect on hover */
+}
+
+.flex-btn {
+    display: flex; /* Flexbox for button layout */
+    justify-content: center; /* Center buttons horizontally */
+    gap: 1rem; /* Spacing between buttons */
+}
+
+.delete-btn {
+    background-color: #ff4d4d; /* Red color for logout */
+}
+
+.delete-btn:hover {
+    background-color: #e60000; /* Darker red on hover */
+}
+
+ 
+ /* Animation for dropdown */
+ @keyframes fadeIn {
+    0% {
+       opacity: 0;
+       transform: translateY(-20px);
+    }
+    100% {
+       opacity: 1;
+       transform: translateY(0);
+    }
+ }
+ 
+ /* Mobile menu button styling */
+ #menu-btn {
+    display: none;
+    font-size: 3rem;
+    color: var(--black);
+    cursor: pointer;
+ }
+ 
+ #menu-btn.active {
+    color: var(--main-color);
+ }
+ 
+ /* Mobile responsive styling */
+ @media (max-width: 768px) {
+    .header .flex {
+       flex-wrap: wrap;
+    }
+ 
+    .header .flex .navbar {
+       display: none;
+       width: 100%;
+       background-color: var(--white);
+       text-align: center;
+       padding: 1rem;
+    }
+ 
+    .header .flex .navbar.active {
+       display: block;
+    }
+ 
+    #menu-btn {
+       display: block;
+    }
+ }
+ 
+ 
+ /* Home section */
+ .home-bg {
+    background: linear-gradient(120deg, rgba(255, 186, 8, 0.8), rgba(255, 255, 255, 0.7)), url('images/candle-bg.jpg') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+ }
+ /* Home slider background and layout */
+.home-bg .home .slide {
+    display: flex; /* Flexbox for layout */
+    align-items: center; /* Center items vertically */
+    flex-wrap: wrap; /* Allow wrapping */
+    gap: 1.5rem; /* Space between elements */
+    padding: 2rem; /* Padding for top and bottom */
+    user-select: none; /* Disable text selection */
+    position: relative; /* Position relative for overlay effects */
+}
+
+/* Image styling */
+.home-bg .home .slide .image {
+    flex: 1 1 40rem; /* Flex properties for responsiveness */
+    overflow: hidden; /* Hide overflow for image containment */
+    border-radius: 20px; /* Rounded corners for the image container */
+    position: relative; /* For absolute positioning of img */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Shadow for depth */
+}
+
+.home-bg .home .slide .image img {
+    height: 40rem; /* Set image height */
+    width: 100%; /* Full width */
+    object-fit: cover; /* Cover the container */
+    transition: transform 0.5s ease; /* Smooth zoom effect */
+}
+
+/* Content styling */
+.home-bg .home .slide .content {
+    flex: 1 1 40rem; /* Flex properties for responsiveness */
+    padding: 2rem; /* Padding for content */
+    background: linear-gradient(135deg, rgba(253, 215, 50, 0.9), rgba(255, 184, 77, 0.8)); /* Updated gradient background */
+    border-radius: 20px; /* Rounded corners for content */
+    text-align: center; /* Center-align text */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    transition: transform 0.3s ease; /* Smooth hover effect */
+}
+
+/* Span styling */
+.home-bg .home .slide .content span {
+    font-size: 2rem; /* Font size for span */
+    color: #f0a500; /* Warm golden color for emphasis */
+    font-weight: bold; /* Bold for emphasis */
+    margin-bottom: 10px; /* Space below */
+}
+
+/* Heading styling */
+.home-bg .home .slide .content h3 {
+    margin-top: 1rem; /* Margin on top */
+    font-size: 4rem; /* Heading font size */
+    color: #ffffff; /* White color for contrast */
+    text-transform: uppercase; /* Uppercase letters */
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8); /* Strong text shadow for depth */
+}
+
+/* Button styling */
+.home-bg .home .slide .content .btn {
+    display: inline-block; /* Inline block for button */
+    padding: 12px 25px; /* Padding for button */
+    background-color: #f0a500; /* Warm golden color for button */
+    color: white; /* Text color */
+    border-radius: 30px; /* Rounded corners for button */
+    font-size: 1.5rem; /* Font size */
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition effects */
+}
+
+/* Button hover effect */
+.home-bg .home .slide .content .btn:hover {
+    background-color: #d49300; /* Darker shade on hover */
+    transform: scale(1.05); /* Slightly enlarge button on hover */
+}
+
+/* Pagination bullet active styling */
+.swiper-pagination-bullet-active {
+    background-color: #f0a500; /* Active bullet color */
+    transform: scale(1.2); /* Enlarge active bullet */
+}
+
+/* Image hover effect */
+.home-bg .home .slide .image:hover img {
+    transform: scale(1.05); /* Zoom image on hover */
+}
+
+/* Content hover effect */
+.home-bg .home .slide .content:hover {
+    transform: translateY(-10px); /* Slight lift on hover */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25); /* Deeper shadow for emphasis */
+}
+
+ /* General Card Styling */
+.products-slider .swiper-slide {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.products-slider .swiper-slide:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Heart Icon Styling */
+.products-slider .swiper-slide .heart-icon {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 20px;
+    color: #e63946; /* Bright red */
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.products-slider .swiper-slide .heart-icon:hover {
+    transform: scale(1.2);
+}
+
+/* Eye Icon Styling */
+.products-slider .swiper-slide .eye-icon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 20px;
+    text-decoration: none;
+    color: #1D3557; /* Dark blue */
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.products-slider .swiper-slide .eye-icon:hover {
+    transform: scale(1.2);
+}
+
+/* Image Styling */
+.products-slider .swiper-slide img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #ffba08; /* Stylish border */
+}
+
+/* Text Styling */
+.products-slider .swiper-slide .name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+    text-align: center; /* Center align for modern look */
+}
+
+.products-slider .swiper-slide .price {
+    font-size: 26px;
+    color: #ffba08; /* Gold color */
+    margin-bottom: 15px;
+    text-align: center; /* Center align for modern look */
+}
+
+/* Flex container for quantity input */
+.flex {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centering the input field */
+    margin-top: 15px; /* Spacing above the input */
+}
+
+/* Quantity input styling */
+.qty {
+    width: 80px; /* Set a fixed width for the input */
+    padding: 5px; /* Padding for better touch */
+    font-size: 16px; /* Font size */
+    border: 2px solid #ffba08; /* Gold border to match theme */
+    border-radius: 10px; /* Rounded corners */
+    text-align: center; /* Center align the text */
+    outline: none; /* Remove outline on focus */
+    transition: border-color 0.3s ease; /* Transition for border color */
+}
+
+/* Input focus effect */
+.qty:focus {
+    border-color: #de7a0f; /* Change border color to red on focus */
+    box-shadow: 0 0 5px rgba(237, 125, 14, 0.5); /* Add shadow effect */
+}
+
+/* Optional: Add some styling to increment/decrement buttons if you add them */
+.qty::-webkit-inner-spin-button {
+    -webkit-appearance: none; /* Hide spin button in webkit browsers */
+    margin: 0; /* Remove margin */
+}
+
+.qty::-webkit-outer-spin-button {
+    -webkit-appearance: none; /* Hide spin button in webkit browsers */
+    margin: 0; /* Remove margin */
+}
+
+
+/* Button Styling */
+.products-slider .swiper-slide .btn {
+    background-color: #ffba08;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 186, 8, 0.6);
+    display: block; /* Block to center align */
+    margin: 0 auto; /* Center align */
+}
+
+.products-slider .swiper-slide .btn:hover {
+    background-color: #e6a806;
+    transform: scale(1.05);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .products-slider .swiper-slide .name {
+        font-size: 20px;
+    }
+    
+    .products-slider .swiper-slide .price {
+        font-size: 24px;
+    }
+
+    .products-slider .swiper-slide .btn {
+        padding: 10px 20px;
+    }
+
+    .products-slider .swiper-slide .heart-icon,
+    .products-slider .swiper-slide .eye-icon {
+        font-size: 20px;
+    }
+}
+
+
+ 
+ /* Category section */
+ .category .heading {
+    font-size: 38px;
+    color: #333;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+ }
+ 
+ .category .swiper-slide {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+ }
+ 
+ .category .swiper-slide:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+ }
+ 
+ .category .swiper-slide img {
+    width: 120px;
+    height: auto;
+    margin-bottom: 15px;
+ }
+ 
+ .category .swiper-slide h3 {
+    font-size: 20px;
+    color: #ffba08;
+    text-transform: uppercase;
+ }
+/* Product section */
+.home-products .heading {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.products-slider .swiper-slide {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.products-slider .swiper-slide:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.products-slider .swiper-slide img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.products-slider .swiper-slide .name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.products-slider .swiper-slide .price {
+    font-size: 22px;
+    color: #ffba08;
+    margin-bottom: 15px;
+}
+
+/* Button styles */
+.products-slider .swiper-slide .btn {
+    background-color: #ffba08;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 186, 8, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.products-slider .swiper-slide .btn:hover {
+    background-color: #e6a806;
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 186, 8, 0.8);
+}
+.btn, .option-btn {
+   display: inline-block; /* Inline block for button */
+    padding: 12px 25px; /* Padding for button */
+    background-color: #f0a500; /* Warm golden color for button */
+    color: white; /* Text color */
+    border-radius: 30px; /* Rounded corners for button */
+    font-size: 1.5rem; /* Font size */
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover, .option-btn:hover {
+   background-color: gold; /* Slightly darker yellow on hover */
+   color: white; /* White text on hover */
+   border-color: white; /* Change border color on hover */
+}
+
+.delete-btn {
+   background-color: red; /* Red background */
+   color: white; /* White text for contrast */
+   border: none; /* No border */
+   padding: 10px 20px; /* Add padding for better appearance */
+   font-size: 14px; /* Set font size */
+   font-weight: bold; /* Bold text */
+   border-radius: 5px; /* Rounded corners */
+   cursor: pointer; /* Pointer cursor on hover */
+   text-transform: uppercase; /* Uppercase text */
+   transition: 0.3s ease; /* Smooth hover transition */
+   display: inline-block; /* Ensure proper inline-block rendering */
+}
+
+.delete-btn:hover {
+   background-color: darkred; /* Darker red on hover */
+   color: white; /* Keep text white */
+   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Add shadow effect */
+}
+
+
+/* Button styles for wishlist and quick view icons */
+.products-slider .swiper-slide button.fas.fa-heart{
+   display: inline-flex; /* Center the icon */
+   align-items: center; /* Center icon vertically */
+   justify-content: center; /* Center icon horizontally */
+   width: 2.5rem; /* Set fixed width (reduced size) */
+   height: 2.5rem; /* Set fixed height (reduced size) */
+   border-radius: 50%; /* Circular buttons */
+   border: 2px solid var(--main-color); /* Border color */
+   color: var(--main-color); /* Icon color */
+   font-size: 1.2rem; /* Icon size (reduced size) */
+   position: right; /* Position for overlay */
+   top: 10px; /* Positioning from the top (adjusted for smaller size) */
+   right: 10px; /* Positioning from the right (adjusted for smaller size) */
+   cursor: pointer; /* Pointer on hover */
+   transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
+}
+
+.products-slider .swiper-slide a.fas.fa-eye {
+    display: inline-flex; /* Center the icon */
+    align-items: center; /* Center icon vertically */
+    justify-content: center; /* Center icon horizontally */
+    width: 2.5rem; /* Set fixed width (reduced size) */
+    height: 2.5rem; /* Set fixed height (reduced size) */
+    border-radius: 50%; /* Circular buttons */
+    border: 2px solid var(--main-color); /* Border color */
+    color: var(--main-color); /* Icon color */
+    font-size: 1.2rem; /* Icon size (reduced size) */
+    position: absolute; /* Position for overlay */
+    top: 10px; /* Positioning from the top (adjusted for smaller size) */
+    right: 10px; /* Positioning from the right (adjusted for smaller size) */
+    cursor: pointer; /* Pointer on hover */
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
+}
+
+/* Hover Effects */
+.products-slider .swiper-slide button.fas.fa-heart:hover {
+    background-color: rgba(255, 0, 0, 0.2); /* Light red background on hover */
+    color: var(--red); /* Change icon color on hover */
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.8), 0 0 20px rgba(255, 0, 0, 0.5); /* Glow effect */
+}
+
+.products-slider .swiper-slide a.fas.fa-eye:hover {
+    background-color: rgba(0, 0, 0, 0.1); /* Light black background on hover */
+    color: var(--black); /* Change icon color on hover */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5); /* Glow effect */
+}
+
+ 
+ /* Footer with a soft gradient background */
+.footer {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(245, 245, 245, 0.8));
+    padding: 4rem 2rem;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+ }
+ 
+ /* Grid system for footer sections */
+ .footer .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+    gap: 2.5rem;
+    align-items: flex-start;
+ }
+ 
+ /* Footer box styling with glassmorphism */
+ .footer .grid .box {
+    background: rgba(255, 255, 255, 0.2); /* frosted glass effect */
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+ }
+ 
+ .footer .grid .box:hover {
+    transform: translateY(-5px); /* slight lift on hover */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* deeper shadow */
+ }
+ 
+ /* Headings for each section */
+ .footer .grid .box h3 {
+    font-size: 2.2rem;
+    color: var(--black);
+    margin-bottom: 2rem;
+    text-transform: capitalize;
+    text-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+ }
+ 
+ /* Footer links */
+ .footer .grid .box a {
+    display: block;
+    margin: 1.5rem 0;
+    font-size: 1.7rem;
+    color: var(--light-color);
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    position: relative;
+    text-decoration: none;
+ }
+ 
+ /* Icons with hover animation */
+ .footer .grid .box a i {
+    padding-right: 1rem;
+    color: var(--main-color);
+    transition: padding-right 0.3s ease;
+ }
+ 
+ .footer .grid .box a:hover {
+    color: var(--main-color); /* change link color on hover */
+    padding-left: 1rem; /* subtle shift */
+ }
+ 
+ .footer .grid .box a:hover i {
+    padding-right: 2rem;
+ }
+ 
+ /* Footer credit section */
+ .footer .credit {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 1.8rem;
+    color: var(--black);
+    background: rgba(255, 255, 255, 0.2); /* slight frosted effect */
+    backdrop-filter: blur(5px);
+    margin-top: 2rem;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+ }
+ 
+ .footer .credit span {
+    color: var(--main-color);
+    font-weight: bold;
+ }
+ 
+ /* Mobile responsiveness */
+ @media (max-width: 768px) {
+    .footer .grid {
+       grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    }
+ 
+    .footer .credit {
+       font-size: 1.6rem;
+    }
+ }
+
+ .products .heading{
+   padding-left: 47rem;
+   text-transform: capitalize;
+   margin-bottom: 3rem;
+   font-size: 3rem;
+ }
+ 
+ .products .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 33rem);
+    gap:1.5rem;
+    justify-content: center;
+    align-items: flex-start;
+ }
+ 
+ .products .box-container .box{
+    position: relative;
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+    border:var(--border);
+    padding:2rem;
+    overflow: hidden;
+ }
+ 
+ .products .box-container .box img{
+    height: 20rem;
+    width: 100%;
+    object-fit: contain;
+    margin-bottom: 1rem;
+ }
+ 
+ .products .box-container .box .fa-heart,
+ .products .box-container .box .fa-eye{
+    position: absolute;
+    top:1rem;
+    height: 4.5rem;
+    width: 4.5rem;
+    line-height: 4.2rem;
+    font-size: 2rem;
+    background-color: var(--white);
+    border:var(--border);
+    border-radius: .5rem;
+    text-align: center;
+    color:var(--black);
+    cursor: pointer;
+    transition: .2s linear;
+ }
+ 
+ .products .box-container .box .fa-heart{
+    right: -6rem;
+ }
+ 
+ .products .box-container .box .fa-eye{
+    left: -6rem;
+ }
+ 
+ .products .box-container .box .fa-heart:hover,
+ .products .box-container .box .fa-eye:hover{
+    background-color: var(--black);
+    color:var(--white);
+ }
+ 
+ .products .box-container .box:hover .fa-heart{
+    right:1rem;
+ }
+ 
+ .products .box-container .box:hover .fa-eye{
+    left:1rem;
+ }
+ 
+ .products .box-container .box .name{
+    font-size: 2rem;
+    color:var(--black);
+ }
+ 
+ .products .box-container .box .flex{
+    display: flex;
+    align-items: center;
+    gap:1rem;
+ }
+ 
+ .products .box-container .box .flex .qty{
+    width: 7rem;
+    padding:1rem;
+    border:var(--border);
+    font-size: 1.8rem;
+    color:var(--black);
+    border-radius: .5rem;
+ }
+ 
+ .products .box-container .box .flex .price{
+    font-size: 2rem;
+    color:var(--red);
+    margin-right: auto;
+ }
+
+ .products .box-container .box .btn{
+   display: inline-block;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #ef840a;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+ }
+ 
+ .form-container form{
+    background-color: var(--white);
+    padding:5rem;
+    border-radius: 3.5rem;
+    border:var(--border);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    margin:0 auto;
+    max-width: 50rem;
+ }
+ 
+ .form-container form h3{
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    color:var(--black);
+    font-family: "Playwrite GB S", cursive;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+ }
+ 
+ .form-container form p{
+    font-size: 2rem;
+    color:var(--light-color);
+    margin:1.5rem 0;
+    font-family: "Playwrite GB S", cursive;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+ }
+ 
+ .form-container form .box{
+    margin:1rem 0;
+    background-color: var(--light-bg);
+    padding:1.4rem;
+    font-size: 1.8rem;
+    color:var(--black);  
+    width: 100%;
+    border-radius: .5rem;
+    font-family: "Playwrite GB S", cursive;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+ }
+ 
+
+ .about .row{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap:1.5rem;
+ }
+ 
+ .about .row .image{
+    flex:1 1 40rem;
+ }
+ 
+ .about .row .image img{
+    width: 100%;
+ }
+ 
+ .about .row .content{
+    flex:1 1 40rem;
+ }
+ 
+ .about .row .content h3{
+    font-size: 3rem;
+    color:var(--black);
+ }
+ 
+ .about .row .content p{
+    line-height: 2;
+    font-size: 1.5rem;
+    color:var(--light-color);
+    padding:1rem 0;
+ }
+ 
+ .about .row .content .btn{
+    display: inline-block;
+    width: auto;
+ }
+ 
+ .reviews .slide{
+    padding:2rem;
+    text-align: center;
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+    border:var(--border);
+    margin-bottom: 5rem;
+    user-select: none;
+ }
+ 
+ .reviews .slide img{
+    height: 10rem;
+    width: 10rem;
+    border-radius: 50%;
+    margin-bottom: .5rem;
+ }
+ 
+ .reviews .slide p{
+    padding:1rem 0;
+    line-height: 2;
+    font-size: 1.5rem;
+    color:var(--light-color);
+ }
+ 
+ .reviews .slide .stars{
+    display: inline-block;
+    margin-bottom: 1rem;
+    background-color: var(--light-bg);
+    padding:1rem 1.5rem;
+    border-radius: .5rem;
+ }
+ 
+ .reviews .slide .stars i{
+    margin:0 .3rem;
+    font-size: 1.7rem;
+    color:var(--orange);
+ }
+ 
+ .reviews .slide h3{
+    font-size: 2rem;
+    color:var(--black);
+ }
+ 
+ .contact form{
+    padding:2rem;
+    text-align: center;
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+    border:var(--border);
+    max-width: 50rem;
+    margin:0 auto;
+ }
+ 
+ .contact form h3{
+    margin-bottom: 1rem;
+    text-transform: capitalize;
+    font-size: 2.5rem;
+    color:var(--black);
+ }
+ 
+ .contact form .box{
+    margin:1rem 0;
+    width: 100%;
+    background-color: var(--light-bg);
+    padding:1.4rem;
+    font-size: 1.8rem;
+    color:var(--black);
+    border-radius: .5rem;
+ }
+ 
+ .contact form textarea{
+    height: 15rem;
+    resize: none;
+ }
+ 
+ .search-form form{
+    display: flex;
+    gap:1rem;
+ }
+ 
+ .search-form form input{
+    width: 100%;
+    border:var(--border);
+    border-radius: .5rem;
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    padding:1.4rem;
+    font-size: 1.8rem;
+    color:var(--black);
+ }
+ 
+ .search-form form button{
+    font-size: 2.5rem;
+    height: 5.5rem;
+    line-height: 5.5rem;
+    background-color: var(--main-color);
+    cursor: pointer;
+    color:var(--white);
+    border-radius: .5rem;
+    width: 6rem;
+    text-align: center;
+ }
+ 
+ .search-form form button:hover{
+    background-color: var(--black);
+ }
+ 
+ .wishlist-total{
+    max-width: 50rem;
+    margin:0 auto;
+    margin-top: 3rem;
+    background-color: var(--white);
+    border:var(--border);
+    border-radius: .5rem;;
+    padding:2rem;
+    text-align: center;
+ }
+ 
+ .wishlist-total p{
+    font-size: 2.5rem;
+    color:var(--black);
+    margin-bottom: 2rem;
+ }
+ 
+ .wishlist-total p span{
+    color:var(--red);
+ }
+ 
+ .shopping-cart .fa-edit{
+    height: 4.5rem;
+    border-radius: .5rem;
+    background-color: var(--orange);
+    width: 5rem;
+    font-size: 2rem;
+    color:var(--white);
+    cursor: pointer;
+ }
+ 
+ .shopping-cart .fa-edit:hover{
+    background-color: var(--black);
+ }
+ 
+ .shopping-cart .sub-total{
+    margin:2rem 0;
+    font-size: 2rem;
+    color:var(--light-color);
+ }
+ 
+ .shopping-cart .sub-total span{
+    color:var(--red);
+ }
+ 
+ .cart-total{
+    max-width: 80rem;
+    margin:0 auto;
+    margin-top: 3rem;
+    background-color: var(--white);
+    border:var(--border);
+    border-radius: .5rem;;
+    padding:2rem;
+    text-align: center;
+ }
+ 
+ .cart-total p{
+    font-size: 2.5rem;
+    color:var(--black);
+    margin-bottom: 2rem;
+ }
+ 
+ .cart-total p span{
+    color:var(--red);
+ }
+ 
+ .display-orders{
+    text-align: center;
+    padding-bottom: 0;
+ }
+ 
+ .display-orders p{
+    display: inline-block;
+    padding:1rem 2rem;
+    margin:1rem .5rem;
+    font-size: 2rem;
+    text-align: center;
+    border:var(--border);
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+ }
+ 
+ .display-orders p span{
+    color:var(--red);
+ }
+ 
+ .display-orders .grand-total{
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+    font-size: 2.5rem;
+    color:var(--light-color);
+ }
+ 
+ .display-orders .grand-total span{
+    color:var(--red);
+ }
+ 
+ .checkout-orders form{
+    padding:2rem;
+    border:var(--border);
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+ }
+ 
+ .checkout-orders form h3{
+    border-radius: .5rem;
+    background-color: var(--black);
+    color:var(--white);
+    padding:1.5rem 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+ }
+
+   
+  
+   
+ .checkout-orders form .btn {
+    display: block; /* Make the button a block element */
+    margin: 20px auto; /* Center horizontally and add spacing */
+    text-align: center; /* Align text within the button */
+  }
+  
+ 
+ 
+ .checkout-orders form .flex{
+    display: flex;
+    flex-wrap: wrap;
+    gap:1.5rem;
+    justify-content: space-between;
+ }
+ 
+ .checkout-orders form .flex .inputBox{
+    width: 49%;
+ }
+ 
+ .checkout-orders form .flex .inputBox .box{
+    width: 100%;
+    border:var(--border);
+    border-radius: .5rem;
+    font-size: 1.8rem;
+    color:var(--black);
+    padding:1.2rem 1.4rem;
+    margin:1rem 0;
+    background-color: var(--light-bg);
+ }
+ 
+ .checkout-orders form .flex .inputBox span{
+    font-size: 1.8rem;
+    color:var(--light-color);
+ }
+ 
+ .orders .box-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap:1.5rem;
+    align-items: flex-start;
+ }
+ 
+ /* Styles for the message container */
+.message-container {
+   width: 100%;
+   position: fixed;
+   top: 0;
+   left: 0;
+   z-index: 9999;
+   background-color: #f4f4f4;
+   border-bottom: 2px solid #ddd;
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+   padding: 10px 20px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+.message-container .message {
+   color: #333;
+   font-size: 16px;
+   font-weight: bold;
+   margin: 5px 0;
+   background-color: #ffeeba;
+   border: 1px solid #ffc107;
+   padding: 8px 15px;
+   border-radius: 5px;
+   width: fit-content;
+   text-align: center;
+}
+
+.message-container .message.error {
+   background-color: #f8d7da;
+   border: 1px solid #f5c6cb;
+   color: #721c24;
+}
+
+.message-container .message.success {
+   background-color: #d4edda;
+   border: 1px solid #c3e6cb;
+   color: #155724;
+}
+
+
+ .orders .box-container .box{
+    padding:1rem 2rem;
+    flex:1 1 40rem;
+    border:var(--border);
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+ }
+ 
+ .orders .box-container .box p{
+    margin:.5rem 0;
+    line-height: 1.8;
+    font-size: 2rem;
+    color:var(--light-color);
+ }
+ 
+ .orders .box-container .box p span{
+    color:var(--main-color);
+ }
+ .swiper-slide .heart-icon {
+   opacity: 0;
+   color: #ccc;
+   transition: opacity 0.9s ease, color 0.7s ease, transform 0.3s ease;
+   position: absolute;
+   top: 10px; /* Position as needed */
+   left: 50px;
+}
+
+.swiper-slide:hover .heart-icon {
+   opacity: 1; /* Show icon on hover */
+   color: #ff4d4d; /* Change color on hover */
+   transform: scale(1.2); /* Add slight scale effect */
+}
+
+.message-container {
+   position: fixed;
+   top: 10%;
+   right: 10%;
+   z-index: 1000;
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   max-width: 300px;
+}
+
+.message {
+   padding: 15px 20px;
+   border-radius: 5px;
+   font-size: 14px;
+   font-family: Arial, sans-serif;
+   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+   animation: fadeInOut 5s ease-in-out;
+   opacity: 0;
+   visibility: hidden;
+}
+
+.message.success {
+   background-color: #4caf50;
+   color: #ffffff;
+   border-left: 5px solid #388e3c;
+}
+
+.message.error {
+   background-color: #f44336;
+   color: #ffffff;
+   border-left: 5px solid #d32f2f;
+}
+
+.message.show {
+   opacity: 1;
+   visibility: visible;
+}
+
+@keyframes fadeInOut {
+   0%, 100% {
+       opacity: 0;
+       visibility: hidden;
+   }
+   10%, 90% {
+       opacity: 1;
+       visibility: visible;
+   }
+}
